@@ -1,0 +1,34 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::table('users', function (Blueprint $table) {
+            $table->enum('role', ['admin', 'kader', 'orang_tua'])->default('orang_tua')->after('password')->index();
+            $table->string('no_hp', 20)->nullable()->after('role')->index();
+            $table->string('foto_profil')->nullable()->after('no_hp');
+            $table->boolean('is_active')->default(true)->after('foto_profil')->index();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::table('users', function (Blueprint $table) {
+            $table->dropIndex(['role']);
+            $table->dropIndex(['no_hp']);
+            $table->dropIndex(['is_active']);
+            $table->dropColumn(['role', 'no_hp', 'foto_profil', 'is_active']);
+        });
+    }
+};
